@@ -31,3 +31,26 @@ DETAIL:  Key (placa)=(RCZ1I99) already exists.
 */
 -- EXPLICAÇÃO: O banco recusou porque a coluna placa tem "UNIQUE", e ao tentar inserir um veículo com a mesma placa de um outro
 -- veículo já cadastrado no banco causa esse erro.
+
+-- COMANDO:
+INSERT INTO motorista (nome, data_nascimento, cnh_categoria, cnh_registro, cnh_validade)
+  VALUES ('Teste da Silva', '1990-05-10', 'F', '12345678901', '2030-01-01');
+-- ERRO:
+/*
+psql:commands.sql:37: ERROR:  new row for relation "motorista" violates check constraint "chk_motorista_categoria_cnh"
+DETAIL:  Failing row contains (31, Teste da Silva, 1990-05-10, F, 12345678901, 2030-01-01).
+*/
+-- EXPLICAÇÃO: A coluna "cnh_categoria" só aceita as categorias 'A', 'B', 'C', 'D' e 'E'. Como tentamos inserir a categoria 'F',
+-- que não existe, o banco recusou por causa da restrição chk_motorista_categoria_cnh.
+
+
+-- COMANDO:
+INSERT INTO manutencao (veiculo_id, km_veiculo, data, preco, detalhes)
+  VALUES (5, 50000, '2026-11-01', -150.00, 'Troca de óleo');
+-- ERRO:
+/*
+psql:commands.sql:46: ERROR:  new row for relation "manutencao" violates check constraint "chk_manutencao_preco"
+DETAIL:  Failing row contains (46, 5, 50000, 2026-11-01, -150.00, Troca de óleo).
+*/
+-- EXPLICAÇÃO: O preço da manutenção precisa ser maior que 0. Como tentamos inserir um valor negativo,
+-- o banco recusou por causa da restrição chk_manutencao_preco.

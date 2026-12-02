@@ -48,7 +48,7 @@ JOIN motorista mo ON mo.id = vi.motorista_id
 JOIN veiculo ve ON ve.id = vi.veiculo_id
 JOIN rota ro ON ro.id = vi.rota_id
 WHERE vi.data_entrega IS NULL
-ORDER BY vi.motorista_id
+ORDER BY vi.motorista_id;
 
 -- COM AGREGAÇÃO (COUNT, SUM ou AVG)
 -- USANDO COUNT
